@@ -1,4 +1,20 @@
-Applications can't exist in isolation. Your accounting application has links to documents managed by document service, receives data streams from your e-commerce application, or sends out notifications. There are four patterns of integration between Applications; sharing databases, exchanging files, making remote calls, or messaging with different pros and cons with each approach.  Making remote calls using APIs is the most common model and the majority of applications publish APIs both for internal and external integrations. Sharing databases is limited to applications that are hosted together. Exchanging data files is mostly used to move large amounts of data between applications.   Async messaging is the most reliable way of integration,  integrating application send messages to each other that are processed asynchronously. Messaging technology has evolved both to support both large amounts of data and provide sub-second response time that is expected from direct calls.
+Applications cannot exist in isolation. Your accounting application has links to documents managed by document service, receives data streams from your e-commerce application, and sends out notifications. The four common patterns of integration between Applications; shared databases, exchanging files, making remote calls, or messaging. 
+
+A shared database pattern is used when integrating applications that are co-located. 
+
+Exchanging data files is common among applications that move large amounts of data periodically. For instance, your application downloads a file of transactions nightly from your banks and add them to your balance sheet. Your application's logs are sent periodically to an application (like splunk) that makes log analysis easier.
+
+Making remote calls is widely adopted pattern. It is easy to start and does not require a toolchain to enable.  a point of point communication can be established by hosting a service and  <<<here>>>
+
+RPC call pattern has a point of point communication, 
+multiple services participating in fulfilling a single request
+can be scaled by adding multiple instances of the same service
+
+
+and the majority of applications publish APIs both for internal and external integrations.
+
+
+ Sharing databases is limited to applications that are hosted together. .   Async messaging is the most reliable way of integration,  integrating application send messages to each other that are processed asynchronously. Messaging technology has evolved both to support both large amounts of data and provide sub-second response time that is expected from direct calls.
 
 A messaging system supports two broad patterns:
 
@@ -12,9 +28,9 @@ Message filters: point to point channel architecture can cause an operational ch
 
 Message router: Managing distributed message filter can be challenging, especially when you are making a change and want to ensure it is not causing regression or needs to apply to all the filters, a message router can help centralize this logic. All the filtering logic live in the message router, a router would have a  channel for inbound messages and multiple outbound channels it forwards the message to using the routing logic. A subscriber would connect with the outbound channels.
 
-Canonical data model:  A messaging system to a diverse sets of publishers and consumers that manage different schemas can be a challenge to manage. Many one-off point-to-point channels may be required to connect applications that speak the same language. The problem grows as more applications join the messaging system. A  canonical data model adds a level of indirection between applications individual format. Message inside the pipeline flow in a standard model and consuming application will need to understand the canonical model. This is where message transformers can help.
+Canonical data model:  A messaging system to a diverse set of publishers and consumers that manage different schemas can be a challenge to manage. Many one-off point-to-point channels may be required to connect applications that speak the same language. The problem grows as more applications join the messaging system. A  canonical data model adds a level of indirection between applications individual format. Message inside the pipeline flow in a standard model and consuming application will need to understand the canonical model. This is where message transformers can help.
 
-Message transformer: A message transformer (also know as adapters) can be used to transform messages from the canonical data model to application-specific format. Transformers can help avoid making any changes to the application processing the messages.
+Message transformer: A message transformer (also know as adapters) can be used to transform messages from the canonical data model to an application-specific format. Transformers can help avoid making any changes to the application processing the messages.
 
 Competing consumers: In a point to point channel messages can be processed faster by adding multiple subscribers to the channel.  Messages are delivered to the subscribers in a round-robin. The message order is lost with this strategy.
 
