@@ -35,4 +35,5 @@ The cluster can be configured for high consistency or high availability. High co
 
 Reference:
 Reactive streams: https://blog.redelastic.com/a-journey-into-reactive-streams-5ee2a9cd7e29#.2wqcc3cja
+
 ActiveMQ Topologies : https://activemq.apache.org/how-do-distributed-queues-work.html
