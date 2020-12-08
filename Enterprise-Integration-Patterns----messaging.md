@@ -2,21 +2,13 @@ Applications cannot exist in isolation. Your accounting application has links to
 
 A shared database pattern is used when integrating applications that are co-located. 
 
-Exchanging data files is common among applications that move large amounts of data periodically. For instance, your application downloads a file of transactions nightly from your banks and add them to your balance sheet. Your application's logs are sent periodically to an application (like splunk) that makes log analysis easier.
+Exchanging data files is common among applications that move large amounts of data periodically. For instance, your application downloads a file of transactions nightly from your banks and add them to your balance sheet. Your application's logs are sent periodically to an application (like Splunk) that makes log analysis easier.
 
-Making remote calls is widely adopted pattern. It is easy to start and does not require a toolchain to enable.  a point of point communication can be established by hosting a service and  <<<here>>>
+Making remote calls is a widely adopted pattern. Establishing a point to point communication is easy and does not require a special toolchain. Deploy a service with an established contract and function. The consumer completes this channel by calling the services directly. As the application grows so do the edges between the services.  A service can be deployed in clusters to scale to a large amount of traffic. This pattern has a few drawbacks; results in a tightly coupled system, services can evolve independently but the contracts are locked. Many point to point channels making management difficult. Newer applications need to speak the language of legacy sytems that are part of the application. Requiring guaranteed processing increases system complexity, need to build standins for down services or the client has the burden of calling the service again.
 
-RPC call pattern has a point of point communication, 
-multiple services participating in fulfilling a single request
-can be scaled by adding multiple instances of the same service
+Async messaging is the most reliable way to integrate addressing many limitations of direct calls. Integrating applications that send messages to each other that are processed asynchronously and responses provided on the same channel. Messaging technology has evolved to support both a large number of messages and provide sub-second response time usually expected from direct calls.
 
-
-and the majority of applications publish APIs both for internal and external integrations.
-
-
- Sharing databases is limited to applications that are hosted together. .   Async messaging is the most reliable way of integration,  integrating application send messages to each other that are processed asynchronously. Messaging technology has evolved both to support both large amounts of data and provide sub-second response time that is expected from direct calls.
-
-A messaging system supports two broad patterns:
+A messaging system supports two broad patterns.
 
 Point-to-point messaging: The simplest messaging system has a point-to-point channel in which a publisher writes messages to an endpoint and the subscriber on the other end of the channel will retrieve the message for processing and share the response. To establish a point-to-point channel create a queue with two endpoints, one each for publishing and subscribing messages. Messages are processed in the order they arrive. 
 
